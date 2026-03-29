@@ -8,7 +8,7 @@ const projects = [
     description:
       "DevMetrics transforms your raw GitHub activity into meaningful, beautiful performance intelligence.",
     techStack: ["Next Js", "Typescript", "React", "Tailwind CSS", "Framer", "Lucide React", "MongoDB", "Express Js", "NextAuth.js", "Recharts", "Octokit" ],
-    image: "/image/DevMetrics.png",
+    image: "/image/Devmetrics.png",
     github: "https://github.com/nuelAY/DevMetrics",
     live: "https://dev-metrics-tau.vercel.app/",
   },
