@@ -4,6 +4,7 @@ import React, { useState } from "react";
 
 interface JobDetail {
   company: string;
+  url?: string;
   position: string;
   period: string;
   responsibilities: string[];
@@ -12,6 +13,7 @@ interface JobDetail {
 const jobDetails: JobDetail[] = [
   {
     company: "Cardic",
+    url: "https://www.cardicapp.com/",
     position: "React Native Developer",
     period: "December 2025 - Present",
     responsibilities: [
@@ -24,6 +26,7 @@ const jobDetails: JobDetail[] = [
   },
   {
     company: "Product Studio",
+    url: "https://www.theproductstudiohq.com/",
     position: "Frontend Developer",
     period: "September 2025 - December 2025",
     responsibilities: [
@@ -35,6 +38,7 @@ const jobDetails: JobDetail[] = [
   },
   {
     company: "Instant Fiber",
+    url: "https://instantfiber.com.ng/",
     position: "Software Engineer Intern",
     period: "April 2024 - June 2025",
     responsibilities: [
@@ -44,26 +48,28 @@ const jobDetails: JobDetail[] = [
       " Worked on the mobile application with React Native and Python with frameworks like Gluestack, and also using Redux for API calls.",
     ],
   },
-  // {
-  //   company: "Warneo",
-  //   position: "Associate Software Engineer",
-  //   period: "April 2024 - January 2025",
-  //   responsibilities: [
-  //     " Worked  closely  alongside  senior  developers  to  develop  user-friendly  web  interfaces  for Warneo  which  is  an  online  marketplace  for  locating  vendors  for  different  services  that  need rendering.",
-  //     "Optimized applications for performance and scalability.",
-  //     "Collaborated  with  cross-functional  teams  (design,  backend)  to  deliver  a  cohesive  user experience.",
-  //   ],
-  // },
   {
-    company: "The Intern Place",
-    position: "Frontend Developer Volunteer",
-    period: "June 2024 - December 2024",
+    company: "Olmec Entertainment",
+    url: "https://www.olmec-entertainment.com/",
+    position: "Wordpress Developer",
+    period: "January 2026 - March 2026",
     responsibilities: [
-      "Built responsive web applications using modern JavaScript frameworks.",
-      "Conducted code reviews and improved overall code quality.",
-      "Collaborated with UX designers to create user-friendly interfaces.",
+      "Editing and managing existing WordPress pages without breaking live content.",
+      "Building and updating navigation menus, including adding new pages to the header.",
+      "Clearing plugin and hosting cache (WP-Optimize, hosting dashboard.)",
+      "Debugging issues caused by caching, layouts, and theme defaults.",
     ],
   },
+  // {
+  //   company: "The Intern Place",
+  //   position: "Frontend Developer Volunteer",
+  //   period: "June 2024 - December 2024",
+  //   responsibilities: [
+  //     "Built responsive web applications using modern JavaScript frameworks.",
+  //     "Conducted code reviews and improved overall code quality.",
+  //     "Collaborated with UX designers to create user-friendly interfaces.",
+  //   ],
+  // },
 ];
 
 const JobExperience: React.FC = () => {
@@ -100,7 +106,22 @@ const JobExperience: React.FC = () => {
         {/* Job Details Section */}
         <div className="md:w-3/4 p-4 sm:p-6">
           <h2 className="text-lg sm:text-xl font-bold text-[#ccd6f6]">
-            {selectedJob.position} <span className="text-[#64ffda]">@ {selectedJob.company}</span>
+            {selectedJob.position}{" "}
+            <span className="text-[#64ffda]">
+              @{" "}
+              {selectedJob.url ? (
+                <a
+                  href={selectedJob.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  {selectedJob.company}
+                </a>
+              ) : (
+                selectedJob.company
+              )}
+            </span>
           </h2>
           <p className="text-[#495670] text-sm sm:text-md font-mono mb-4">{selectedJob.period}</p>
           <ul className="list-disc pl-5 space-y-2">

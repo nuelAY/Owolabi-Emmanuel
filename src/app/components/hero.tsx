@@ -54,7 +54,7 @@ const HeroSection: React.FC = () => {
       <p className="text-[#8892b0] font-semibold max-w-lg sm:max-w-xl mt-4">
         I&apos;m a Nigeria-based software engineer who specializes in building
         (and occasionally designing) exceptional digital experiences.
-        Currently, I&apos;m an engineer at <span className="text-[#64ffda]">Cardic</span> focused on
+        I&apos;m an engineer {/**<span className="text-[#64ffda]">Cardic</span>**/} focused on
         building accessible, human-centered products.
       </p>
 

@@ -60,7 +60,7 @@ function Navbar() {
           </div>
 
           <a
-            href="https://drive.google.com/file/d/12FqCqlELW5wF6O1EyCv7MJptOGaJQuLJ/view?usp=sharing"
+            href="https://drive.google.com/file/d/1GnlHmrS-b6nUZpZVWldpP1Y3LPzeYFcz/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="border-2 border-[#64ffda] text-[#64ffda] px-4 py-2 rounded-md hover:border-r-4 hover:border-b-4 transition-all duration-300"

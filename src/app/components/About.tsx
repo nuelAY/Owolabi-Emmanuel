@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 
-const technologies = ["JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Flask", "React Native", "Express Js", "Mongo DB", "Redux", "Expo", "ShadCN", "Framer Motion"];
+const technologies = ["JavaScript", "React", "Next.js", "TypeScript", "Wordpress", "Tailwind CSS", "Flask", "React Native", "Express Js", "Mongo DB", "Redux", "Expo", "ShadCN", "Framer Motion"];
 
 const slideUp = {
   hidden: { opacity: 0, y: 50 },
@@ -35,10 +35,9 @@ const AboutSection: React.FC = () => {
         </p>
         <p className="text-[#8892b0] mt-4">
           Fast-forward to today, and I’ve had the privilege of working at{" "}
-          <span className="text-[#64ffda]">a Fiber Optics Company</span>, <span className="text-[#64ffda]">a start-up</span>,{" "}
-          <span className="text-[#64ffda]">a service rendering mobile company</span>, and <span className="text-[#64ffda]">an already existing company I joined</span>.
-          My main focus these days is building accessible, inclusive products and digital experiences at{" "}
-          <span className="text-[#64ffda]">Instant Fiber</span> for users while honing other skills like python to get better at.
+          <span className="text-[#64ffda]"><a href="https://instantfiber.com.ng/">INSTANTFIBER</a></span>, <span className="text-[#64ffda]"><a href="https://www.theproductstudiohq.com/">PRODUCT STUDIO</a></span>,{" "}
+          <span className="text-[#64ffda]"><a href="https://www.olmec-entertainment.com/">OLMEC</a></span>, and <span className="text-[#64ffda]"><a href="https://www.cardicapp.com/">CARDIC</a></span>.
+          My main focus is building accessible, inclusive products and digital experiences for users while honing other skills I would need to get better as a developer.
         </p>
 
         {/* Tech Stack */}
