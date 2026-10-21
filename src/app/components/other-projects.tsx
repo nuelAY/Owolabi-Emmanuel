@@ -55,49 +55,46 @@ const NoteworthyProjects: FC = () => {
   const [visibleProjects, setVisibleProjects] = useState(3);
 
   return (
-    <section className=" text-[#ccd6f6] py-16 px-8">
-      <div className="max-w-5xl mx-auto text-center">
-        <h2 className="text-2xl font-bold text-[#ccd6f6]">Other Noteworthy Projects</h2>
-        <p className="text-[#64ffda]  mb-6 cursor-pointer hover:underline font-mono">view the archive</p>
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
+    <section className="border-t border-[var(--line)] py-24">
+      <div className="mx-auto max-w-6xl">
+        <p className="section-kicker mb-4">04 / More from the archive</p>
+        <h2 className="section-heading mb-3">Other noteworthy projects</h2>
+        <p className="body-copy mb-10 max-w-xl">A few more experiments, tools, and things I&apos;ve learned by building.</p>
+        <div className="mb-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {allProjects.slice(0, visibleProjects).map((project, index) => (
-            <div key={index} className="bg-[#112240] p-6 rounded-lg shadow-lg relative">
-              <FaFolder className="text-[#ccd6f6]  hover:text-[#64ffda]   text-3xl" />
-              <a href={project.externalLink} className="absolute top-6 right-6 text-[#ccd6f6]  hover:text-[#64ffda] transition">
-                <FaExternalLinkAlt />
-              </a>
-              <h3 className="text-lg font-semibold mt-4 hover:text-[#64ffda]">{project.title}</h3>
-              <p className="text-[#495670] text-sm mt-2">{project.description}</p>
-              <div className="text-gray-500 text-xs mt-4 flex gap-2 flex-wrap">
+            <article key={index} className="surface-card flex min-h-64 flex-col p-6">
+              <div className="flex items-center justify-between">
+                <FaFolder className="text-2xl text-[var(--accent)]" />
+                {project.externalLink && (
+                  <a href={project.externalLink} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="accent-link">
+                    <FaExternalLinkAlt />
+                  </a>
+                )}
+              </div>
+              <h3 className="mt-8 text-lg font-semibold tracking-tight text-[var(--foreground)]">{project.title}</h3>
+              <p className="body-copy mt-2 text-sm">{project.description}</p>
+              <div className="mt-auto flex flex-wrap gap-x-3 gap-y-2 pt-6 text-xs text-[var(--muted)]">
                 {project.tech.map((tech, i) => (
                   <span key={i} className="font-mono">{tech}</span>
                 ))}
               </div>
-              <div className="absolute bottom-6 right-6 flex gap-4 text-lg">
-                <a href={project.github} className="text-[#ccd6f6]  hover:text-[#64ffda]  transition">
+              <div className="mt-5 flex gap-4 text-lg">
+                <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`} className="accent-link">
                   <FaGithub />
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-        <a className="border-2 border-[#64ffda;] text-[#64ffda;] px-4 py-2 rounded-md hover:border-r-4 hover:border-b-4">
-          {visibleProjects < allProjects.length ? (
-            <button
-              className="text-[#64ffda] "
-              onClick={() => setVisibleProjects(allProjects.length)}
-            >
-              Show More
-            </button>
-          ) : (
-            <button
-              className="text-[#64ffda] "
-              onClick={() => setVisibleProjects(3)}
-            >
-              Show Less
-            </button>
-          )}
-        </a>
+        <button
+          type="button"
+          className="outline-cta px-5 py-3 text-sm"
+          onClick={() =>
+            setVisibleProjects(visibleProjects < allProjects.length ? allProjects.length : 3)
+          }
+        >
+          {visibleProjects < allProjects.length ? "Show all projects" : "Show fewer projects"}
+        </button>
       </div>
     </section>
   );

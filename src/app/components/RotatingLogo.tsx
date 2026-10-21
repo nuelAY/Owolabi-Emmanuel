@@ -24,7 +24,7 @@ const RotatingLogo = () => {
                             d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
                         />
                     </defs>
-                    <text className="fill-[#64ffda] text-[10px] uppercase font-mono tracking-widest">
+                    <text className="fill-[var(--accent)] text-[10px] uppercase font-mono tracking-widest">
                         <textPath xlinkHref="#circlePath">
                             {text}
                         </textPath>
@@ -32,7 +32,7 @@ const RotatingLogo = () => {
                 </svg>
             </motion.div>
             <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-[#64ffda] font-mono text-xl font-bold">OE</span>
+                <span className="font-mono text-xl font-bold text-[var(--foreground)]">OE</span>
             </div>
         </div>
     );

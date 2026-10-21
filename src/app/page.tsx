@@ -20,10 +20,10 @@ export default function Home() {
   };
 
   return (
-    <motion.div>
+    <motion.div className="min-h-screen overflow-x-hidden">
       <Navbar />
       <SocialLinks />
-      <main className="container mx-auto px-11 py-8">
+      <main className="mx-auto max-w-7xl px-6 sm:px-10">
         {/* Hero Section */}
         <motion.div
           variants={slideUp}
@@ -59,7 +59,7 @@ export default function Home() {
           variants={slideUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
         >
           <ProjectCard />
         </motion.div>

@@ -13,36 +13,34 @@ const AboutSection: React.FC = () => {
   return (
     <motion.section
       id="about"
-      className="flex flex-col-reverse md:flex-row items-center space-y-8 md:space-y-0 md:space-x-12 px-6 sm:px-12 md:px-24"
+      className="flex scroll-mt-28 flex-col-reverse items-center gap-12 border-t border-[var(--line)] py-24 md:flex-row md:gap-16"
       variants={slideUp}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
     >
       {/* Left Side - Text */}
-      <motion.div className="md:w-2/3 font-semibold text-center md:text-left" variants={slideUp}>
-        <div className="flex items-center justify-center md:justify-start">
-          <h2 className="text-2xl sm:text-3xl text-[#64ffda] mb-6 font-mono">
-            01. <span className="text-[#ccd6f6] font-sans font-bold">About Me</span>
-          </h2>
-          <hr className="hidden md:block w-40 sm:w-60 border-t-1 border-gray-600 ml-5 mb-6" />
-        </div>
+      <motion.div className="md:w-3/5" variants={slideUp}>
+        <p className="section-kicker mb-4">01 / A little about me</p>
+        <h2 className="section-heading mb-8">Curious by nature.<br />Engineer by craft.</h2>
 
-        <p className="text-[#8892b0] mt-4">
+        <p className="body-copy mt-4">
           Hello! My name is Manuel and I enjoy creating things that live on the internet. My interest in web development started back in
           2018 when I decided to try creating a basic landing page — turns out creating tables and buttons taught me a lot about
           HTML & CSS!
         </p>
-        <p className="text-[#8892b0] mt-4">
+        <p className="body-copy mt-4">
           Fast-forward to today, and I’ve had the privilege of working at{" "}
-          <span className="text-[#64ffda]"><a href="https://instantfiber.com.ng/">INSTANTFIBER</a></span>, <span className="text-[#64ffda]"><a href="https://www.theproductstudiohq.com/">PRODUCT STUDIO</a></span>,{" "}
-          <span className="text-[#64ffda]"><a href="https://www.olmec-entertainment.com/">OLMEC</a></span>, and <span className="text-[#64ffda]"><a href="https://www.cardicapp.com/">CARDIC</a></span>.
+          <a className="accent-link" href="https://instantfiber.com.ng/">INSTANTFIBER</a>, <a className="accent-link" href="https://www.theproductstudiohq.com/">PRODUCT STUDIO</a>,{" "}
+          <a className="accent-link" href="https://www.olmec-entertainment.com/">OLMEC</a>,{" "}
+          <a className="accent-link" href="https://www.skil-loop.com/">SKILLOOP</a>, and{" "}
+          <a className="accent-link" href="https://www.cardicapp.com/">CARDIC</a>.
           My main focus is building accessible, inclusive products and digital experiences for users while honing other skills I would need to get better as a developer.
         </p>
 
         {/* Tech Stack */}
-        <h3 className="text-lg sm:text-xl font-semibold text-[#8892b0] mt-6">Here are a few technologies I’ve been working with:</h3>
-        <ul className="grid grid-cols-2 gap-2 text-[#8892b0] mt-4">
+        <h3 className="mt-8 text-sm font-medium text-[var(--foreground)]">A few tools I work with</h3>
+        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-[var(--muted)]">
           {technologies.map((tech, index) => (
             <motion.li
               key={index}
@@ -52,7 +50,7 @@ const AboutSection: React.FC = () => {
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true, amount: 0.2 }}
             >
-              <FaArrowRight className="inline-block mr-2 text-[#64ffda]" />
+              <FaArrowRight className="mr-2 inline-block text-[var(--accent)]" />
               {tech}
             </motion.li>
           ))}
@@ -61,7 +59,7 @@ const AboutSection: React.FC = () => {
 
       {/* Right Side - Image */}
       <motion.div
-        className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 border-2 border-[#64ffda] rounded-lg overflow-hidden"
+        className="surface-card relative h-64 w-64 overflow-hidden p-3 sm:h-80 sm:w-80 md:h-[26rem] md:w-[26rem]"
         variants={slideUp}
       >
         <motion.div
@@ -71,7 +69,7 @@ const AboutSection: React.FC = () => {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.3 }}
         >
-          <Image src="/image/header-img.gif" alt="Manuel's Profile" width={320} height={300} className="rounded-lg" />
+          <Image src="/image/header-img.gif" alt="Manuel's Profile" width={320} height={300} className="h-full w-full object-cover grayscale-[20%]" />
         </motion.div>
       </motion.div>
     </motion.section>

@@ -5,17 +5,48 @@ import React, { useState } from "react";
 interface JobDetail {
   company: string;
   url?: string;
+  location?: string;
   position: string;
   period: string;
   responsibilities: string[];
+  technologies?: string[];
 }
 
 const jobDetails: JobDetail[] = [
   {
+    company: "SkilLoop",
+    location: "Lagos State",
+    position: "Frontend Developer",
+    period: "June 2026 - Present",
+    responsibilities: [
+      "Built and contributed to the frontend of SkilLoop, a peer-to-peer skill exchange platform.",
+      "Developed skill discovery and matching, profile onboarding, session requests, scheduling, and session management.",
+      "Integrated the Zoom Meetings Web SDK for in-browser live sessions, including role-aware host and requester flows and ZAK authentication.",
+      "Built an admin dashboard to manage users, sessions, requests, feedback, projects, and technical skills.",
+      "Created responsive, mobile-first interfaces with desktop and mobile navigation.",
+      "Organized application state into modular Zustand stores, with persistence for authentication and application state.",
+      "Integrated REST APIs and Supabase Auth, including email/password and Google OAuth authentication.",
+      "Built analytics dashboards and data visualizations with Recharts, maintaining a strict TypeScript codebase across 40+ pages and 13+ state stores.",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand",
+      "Supabase",
+      "Zoom Web SDK",
+      "Jitsi",
+      "Framer Motion",
+      "Recharts",
+      "REST APIs",
+    ],
+  },
+  {
     company: "Cardic",
     url: "https://www.cardicapp.com/",
     position: "React Native Developer",
-    period: "December 2025 - Present",
+    period: "December 2025 - May 2026",
     responsibilities: [
       "Engineered a modular 6-level KYC verification system integrating BVN and NIN verification, secure document uploads(Government IDs, Utility Bills), and persistent state logic to manage sequential compliance workflows.",
       "Built a digital asset trading interface for Gift Cards and Crypto with real-time pricing using a Live Rate Calculator and efficient data synchronization via RTK Query.",
@@ -76,25 +107,23 @@ const JobExperience: React.FC = () => {
   const [selectedJob, setSelectedJob] = useState<JobDetail>(jobDetails[0]);
 
   return (
-    <div className="w-full px-6 sm:px-12 md:px-24 mt-24" id="experience">
+    <section className="w-full scroll-mt-28 border-t border-[var(--line)] py-24" id="experience">
       {/* Section Title */}
-      <div className="flex flex-col md:flex-row items-center md:items-start">
-        <h2 className="text-2xl sm:text-3xl text-[#64ffda] mb-6 font-mono">
-          02. <span className="text-[#ccd6f6] font-sans font-bold">Where I&apos;ve Worked</span>
-        </h2>
-        <hr className="hidden md:block w-40 sm:w-60 border-t border-gray-600 ml-5 md:mt-5" />
+      <div className="mb-10">
+        <p className="section-kicker mb-4">02 / Experience</p>
+        <h2 className="section-heading">Where I&apos;ve worked</h2>
       </div>
 
       {/* Experience Content */}
-      <div className="flex flex-col md:flex-row w-full text-gray-300">
+      <div className="flex w-full flex-col gap-8 text-[var(--muted)] md:flex-row">
         {/* Sidebar - Company List */}
-        <div className="md:w-1/4 border-l-2 border-[#112240] space-y-2">
+        <div className="flex gap-2 overflow-x-auto border-b border-[var(--line)] pb-2 md:w-1/4 md:flex-col md:overflow-visible md:border-b-0 md:border-l md:pb-0">
           {jobDetails.map((job) => (
             <button
               key={job.company}
-              className={`w-full text-left py-3 px-4 font-mono text-sm sm:text-base transition-all duration-300 rounded-md focus:outline-none ${selectedJob.company === job.company
-                  ? "bg-[#112240] text-[#64ffda] border-l-4 border-[#64ffda]"
-                  : "hover:bg-[#112240] hover:text-[#64ffda]"
+              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-left font-mono text-xs transition-all duration-300 md:w-full md:border-b-0 md:border-l-2 md:text-sm ${selectedJob.company === job.company
+                  ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] md:-ml-px"
+                  : "border-transparent text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                 }`}
               onClick={() => setSelectedJob(job)}
             >
@@ -104,17 +133,17 @@ const JobExperience: React.FC = () => {
         </div>
 
         {/* Job Details Section */}
-        <div className="md:w-3/4 p-4 sm:p-6">
-          <h2 className="text-lg sm:text-xl font-bold text-[#ccd6f6]">
+        <div className="surface-card md:w-3/4 p-6 sm:p-8">
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
             {selectedJob.position}{" "}
-            <span className="text-[#64ffda]">
+            <span className="text-[var(--accent)]">
               @{" "}
               {selectedJob.url ? (
                 <a
                   href={selectedJob.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:underline"
+                  className="accent-link hover:underline"
                 >
                   {selectedJob.company}
                 </a>
@@ -123,18 +152,26 @@ const JobExperience: React.FC = () => {
               )}
             </span>
           </h2>
-          <p className="text-[#495670] text-sm sm:text-md font-mono mb-4">{selectedJob.period}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <p className="section-kicker mb-2 mt-3">{selectedJob.period}</p>
+          {selectedJob.location && (
+            <p className="mb-5 text-sm text-[var(--muted)]">{selectedJob.location}</p>
+          )}
+          {selectedJob.technologies && (
+            <p className="mb-6 border-y border-[var(--line)] py-4 text-xs leading-relaxed text-[var(--muted)]">
+              Tech stack: {selectedJob.technologies.join(" · ")}
+            </p>
+          )}
+          <ul className="space-y-4 text-sm leading-relaxed sm:text-base">
             {selectedJob.responsibilities.map((responsibility, index) => (
-              <li key={index} className="flex items-start space-x-2">
-                <span className="text-[#64ffda]">▸</span>
+              <li key={index} className="flex items-start gap-3">
+                <span className="mt-1 text-[var(--accent)]">↗</span>
                 <span>{responsibility}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

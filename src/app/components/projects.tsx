@@ -61,55 +61,51 @@ const projects = [
 
 const ProjectCard: React.FC = () => {
   return (
-    <section className="bg-[#0A192F] text-white py-16 px-6 md:px-12" id='work'>
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-center mb-10">
-          <h2 className="text-2xl sm:text-3xl text-[#64ffda] font-mono">
-            03. <span className="text-[#ccd6f6] font-sans font-bold">Some Things I&apos;ve Built</span>
-          </h2>
-          <hr className="hidden md:block w-40 sm:w-60 border-t border-gray-600 ml-5" />
+    <section className="scroll-mt-28 border-t border-[var(--line)] py-24" id="work">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-14">
+          <p className="section-kicker mb-4">03 / Selected work</p>
+          <h2 className="section-heading">Some things I&apos;ve built</h2>
         </div>
 
         {/* Project Cards */}
-        <div className="space-y-10">
+        <div className="space-y-16 md:space-y-24">
           {projects.map((project, index) => (
             <div
               key={index}
-              className={`flex flex-col md:flex-row items-center md:items-start gap-8 w-full flex-shrink-0 ${index % 2 === 0 ? "md:flex-row-reverse" : ""
-                }`}
-
+              className="grid w-full items-center gap-6 md:grid-cols-12 md:gap-10"
             >
               {/* Project Image */}
-              <div className="w-full md:w-1/2">
-                <div className="bg-teal-600/20 hover:bg-transparent rounded-lg overflow-hidden">
+              <div className={`md:col-span-7 ${index % 2 === 1 ? "md:col-start-6 md:row-start-1" : ""}`}>
+                <div className="surface-card overflow-hidden p-2">
                   <Image
                     src={project.image}
                     alt={project.title}
                     width={600}
                     height={400}
-                    className="opacity-80 hover:opacity-100 transition"
+                    className="aspect-[3/2] w-full object-cover transition duration-500 hover:scale-[1.02]"
                   />
                 </div>
               </div>
 
               {/* Project Details */}
-              <div className="md:w-1/2 space-y-4 p-4 text-gray-300">
-                <p className="text-[#64ffda] font-mono text-sm">Featured Project</p>
-                <h3 className="text-2xl font-bold text-[#ccd6f6]">{project.title}</h3>
+              <div className={`space-y-4 md:col-span-5 ${index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""}`}>
+                <p className="section-kicker">Featured project · 0{index + 1}</p>
+                <h3 className="text-3xl font-semibold tracking-[-0.05em] text-[var(--foreground)]">{project.title}</h3>
 
-                <div className="bg-[#112240] p-4 rounded-lg shadow-lg">
-                  <p>{project.description}</p>
+                <div className="surface-card p-5 sm:p-6">
+                  <p className="body-copy text-sm">{project.description}</p>
                 </div>
 
                 {/* Tech Stack */}
-                <p className="text-gray-400 text-sm font-mono">{project.techStack.join(" • ")}</p>
+                <p className="text-xs leading-relaxed text-[var(--muted)]">{project.techStack.join(" · ")}</p>
 
                 {/* Icons */}
-                <div className="flex gap-4 text-[#ccd6f6] text-xl">
-                  <a href={project.github} className="hover:text-[#64ffda] transition">
+                <div className="flex gap-5 pt-1 text-[var(--foreground)]">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`} className="accent-link">
                     <FaGithub />
                   </a>
-                  <a href={project.live} className="hover:text-[#64ffda] transition">
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="accent-link">
                     <FaExternalLinkAlt />
                   </a>
                 </div>

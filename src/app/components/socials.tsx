@@ -5,10 +5,10 @@ const SocialLinks: React.FC = () => {
   return (
     <>
       {/* Left Side Social Links */}
-      <div className="fixed left-4 md:left-4 top-3/4 md:top-3/4 mt-5 transform -translate-y-1/2 flex flex-col space-y-6 md:space-y-8">
+      <div className="fixed left-5 top-3/4 z-20 hidden -translate-y-1/2 flex-col space-y-6 text-[var(--muted)] md:flex">
         {[
           {
-            href: "https://github.com/nuelAY",
+            href: "https://github.com/P-Moriarty",
             icon: <FaGithub size={24} />,
             label: "GitHub",
           },
@@ -34,24 +34,24 @@ const SocialLinks: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="text-[#495670] hover:text-[#64ffda] transition duration-300"
+            className="accent-link transition duration-300"
           >
             {icon}
           </a>
         ))}
-        <div className="w-px h-40 bg-gray-700 mt-2 mx-auto"></div>
+        <div className="mx-auto mt-2 h-24 w-px bg-[var(--line)]"></div>
       </div>
 
       {/* Right Side Email */}
-      <div className="fixed -right-10 md:-right-10 top-3/4 md:top-3/4 mt-12 md:mt-5 transform -translate-y-1/2 flex flex-col items-center space-y-6 md:space-y-8 text-[#495670]">
+      <div className="fixed right-5 top-3/4 z-20 hidden -translate-y-1/2 flex-col items-center space-y-6 text-[var(--muted)] md:flex">
         <a
           href="mailto:nuelay99@gmail.com"
-          className="rotate-90 mb-16 origin-center whitespace-nowrap hover:text-[#64ffda] transition duration-300"
+          className="origin-center rotate-90 whitespace-nowrap pb-4 text-xs tracking-wide hover:text-[var(--accent)] transition duration-300"
           aria-label="Email"
         >
           nuelay99@gmail.com
         </a>
-        <div className="w-px h-40 bg-gray-700 mx-auto"></div>
+        <div className="mx-auto h-24 w-px bg-[var(--line)]"></div>
       </div>
     </>
   );

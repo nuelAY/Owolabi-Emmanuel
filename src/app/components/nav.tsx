@@ -1,7 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import RotatingLogo from "./RotatingLogo";
 
@@ -16,9 +16,9 @@ const NavLink: React.FC<NavLinkProps> = ({ href, children, onClick }) => (
     initial={{ opacity: 0, y: -10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.3 }}
-    className="font-mono"
+    className="font-mono text-sm"
   >
-    <Link href={href} className="text-[#495670] hover:text-[#64ffda] mt-2" onClick={onClick}>
+    <Link href={href} className="text-[var(--muted)] hover:text-[var(--accent)] mt-2 transition-colors" onClick={onClick}>
       {children}
     </Link>
   </motion.div>
@@ -26,44 +26,65 @@ const NavLink: React.FC<NavLinkProps> = ({ href, children, onClick }) => (
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const useLightTheme = savedTheme ? savedTheme === "light" : prefersLight;
+    setIsLight(useLightTheme);
+    document.documentElement.dataset.theme = useLightTheme ? "light" : "dark";
+  }, []);
+
+  const toggleTheme = () => {
+    const nextIsLight = !isLight;
+    setIsLight(nextIsLight);
+    document.documentElement.dataset.theme = nextIsLight ? "light" : "dark";
+    window.localStorage.setItem("portfolio-theme", nextIsLight ? "light" : "dark");
+  };
 
   return (
-    <nav className="fixed top-0 w-full z-50 opacity-100 shadow-lg backdrop-blur-md font-mono">
+    <nav className="site-header fixed top-0 w-full z-50 font-mono">
       <div
-        className="container mx-auto px-4 py-4 flex justify-between items-center shadow-md"
+        className="container mx-auto max-w-7xl px-6 md:px-10 py-3 flex justify-between items-center"
         style={{
           fontFamily: "'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace",
         }}
       >
         {/* Logo */}
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 scale-75 origin-left">
           <Link href="/">
             <RotatingLogo />
           </Link>
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-6 ">
-          <div className="md:flex md:mt-2 space-x-6">
+        <div className="hidden md:flex items-center gap-7">
+          <div className="md:flex items-center gap-6">
             <NavLink href="#about">
-              <span className="text-[#64ffda]">01.</span> About
+              <span className="text-[var(--accent)]">01</span> About
             </NavLink>
             <NavLink href="#experience">
-              <span className="text-[#64ffda]">02.</span> Experience
+              <span className="text-[var(--accent)]">02</span> Experience
             </NavLink>
             <NavLink href="#work">
-              <span className="text-[#64ffda]">03.</span> Work
+              <span className="text-[var(--accent)]">03</span> Work
             </NavLink>
             <NavLink href="#contact">
-              <span className="text-[#64ffda]">04.</span> Contact
+              <span className="text-[var(--accent)]">05</span> Contact
             </NavLink>
           </div>
+
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`}>
+            {isLight ? <Moon size={14} /> : <Sun size={14} />}
+            {isLight ? "Night" : "Day"}
+          </button>
 
           <a
             href="https://drive.google.com/file/d/1GnlHmrS-b6nUZpZVWldpP1Y3LPzeYFcz/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
-            className="border-2 border-[#64ffda] text-[#64ffda] px-4 py-2 rounded-md hover:border-r-4 hover:border-b-4 transition-all duration-300"
+            className="outline-cta px-4 py-2 text-sm"
           >
             Resume
           </a>
@@ -71,8 +92,9 @@ function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden focus:outline-none"
+          className="md:hidden text-[var(--foreground)]"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -86,25 +108,29 @@ function Navbar() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
             transition={{ type: "tween", duration: 0.4 }}
-            className="md:hidden flex flex-col items-center space-y-4 py-4 bg-[#0a192f] shadow-md font-mono"
+            className="site-header md:hidden flex flex-col items-center gap-5 py-6 font-mono"
           >
             <NavLink href="#about" onClick={() => setIsOpen(false)}>
-              <span className="text-[#64ffda]">01.</span> About
+              <span className="text-[var(--accent)]">01</span> About
             </NavLink>
             <NavLink href="#experience" onClick={() => setIsOpen(false)}>
-              <span className="text-[#64ffda]">02.</span> Experience
+              <span className="text-[var(--accent)]">02</span> Experience
             </NavLink>
             <NavLink href="#work" onClick={() => setIsOpen(false)}>
-              <span className="text-[#64ffda]">03.</span> Work
+              <span className="text-[var(--accent)]">03</span> Work
             </NavLink>
             <NavLink href="#contact" onClick={() => setIsOpen(false)}>
-              <span className="text-[#64ffda]">04.</span> Contact
+              <span className="text-[var(--accent)]">05</span> Contact
             </NavLink>
+            <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`}>
+              {isLight ? <Moon size={14} /> : <Sun size={14} />}
+              {isLight ? "Night" : "Day"}
+            </button>
             <a
-              href="https://docs.google.com/document/d/11t-ElV68LUkbeu49Yd_aCnYnsLqiA6KG/edit?usp=drive_link&ouid=105508305897099251837&rtpof=true&sd=true"
+              href="https://drive.google.com/file/d/1TD93hj7TOXJCs5L-mD7Mz75YRNGSFupC/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-[#64ffda] text-[#64ffda] px-4 py-2 rounded-md hover:border-r-4 hover:border-b-4 transition-all duration-300"
+              className="outline-cta px-4 py-2 text-sm"
             >
               Resume
             </a>

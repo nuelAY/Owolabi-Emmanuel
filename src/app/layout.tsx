@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio-V3",
-  description: "My Third Portfolio Version",
+  title: "Owolabi Emmanuel — Software Engineer",
+  description: "Selected work and experience of Owolabi Emmanuel, a software engineer building thoughtful digital products.",
 };
 
 export default function RootLayout({
@@ -26,6 +26,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
       </body>
