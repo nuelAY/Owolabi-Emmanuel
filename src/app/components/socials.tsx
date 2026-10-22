@@ -1,33 +1,35 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope } from "react-icons/fa";
+
+const socialLinks = [
+  {
+    href: "https://github.com/P-Moriarty",
+    icon: <FaGithub size={24} />,
+    label: "GitHub",
+  },
+  {
+    href: "https://www.linkedin.com/in/emmanuel-owolabi-870b28175",
+    icon: <FaLinkedin size={24} />,
+    label: "LinkedIn",
+  },
+  {
+    href: "https://x.com/Aynuel99",
+    icon: <FaTwitter size={24} />,
+    label: "Twitter",
+  },
+  {
+    href: "https://www.instagram.com/i_amnuel?igsh=OWd6cHVlcm50cjVs&utm_source=qr",
+    icon: <FaInstagram size={24} />,
+    label: "Instagram",
+  },
+];
 
 const SocialLinks: React.FC = () => {
   return (
     <>
       {/* Left Side Social Links */}
       <div className="fixed left-5 top-3/4 z-20 hidden -translate-y-1/2 flex-col space-y-6 text-[var(--muted)] md:flex">
-        {[
-          {
-            href: "https://github.com/P-Moriarty",
-            icon: <FaGithub size={24} />,
-            label: "GitHub",
-          },
-          {
-            href: "https://www.linkedin.com/in/emmanuel-owolabi-870b28175",
-            icon: <FaLinkedin size={24} />,
-            label: "LinkedIn",
-          },
-          {
-            href: "https://x.com/Aynuel99",
-            icon: <FaTwitter size={24} />,
-            label: "Twitter",
-          },
-          {
-            href: "https://www.instagram.com/i_amnuel?igsh=OWd6cHVlcm50cjVs&utm_source=qr",
-            icon: <FaInstagram size={24} />,
-            label: "Instagram",
-          },
-        ].map(({ href, icon, label }) => (
+        {socialLinks.map(({ href, icon, label }) => (
           <a
             key={href}
             href={href}
@@ -40,6 +42,30 @@ const SocialLinks: React.FC = () => {
           </a>
         ))}
         <div className="mx-auto mt-2 h-24 w-px bg-[var(--line)]"></div>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:hidden">
+        <div className="flex items-center gap-6 rounded-full border border-[var(--line)] bg-[var(--surface)]/95 px-6 py-3 text-[var(--muted)] shadow-lg backdrop-blur">
+          {socialLinks.map(({ href, icon, label }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="accent-link transition duration-300"
+            >
+              {icon}
+            </a>
+          ))}
+          <a
+            href="mailto:nuelay99@gmail.com"
+            aria-label="Email"
+            className="accent-link transition duration-300"
+          >
+            <FaEnvelope size={22} />
+          </a>
+        </div>
       </div>
 
       {/* Right Side Email */}
