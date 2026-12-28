@@ -19,7 +19,7 @@ const projects = [
     description:
       "Orbit 3D is a responsive, interactive concept storefront for a fictional collection of sound devices. It combines product discovery, real-time 3D previews, product configuration, and a local-only demo shopping flow.",
     techStack: ["Next Js", "Typescript", "Three.js", "Tailwind CSS", "posthog"],
-    image: "/image/Orbit.png",
+    image: "/image/ORBIT.png",
     github: "https://github.com/P-Moriarty/ORBIT",
     live: "https://orbits3d.netlify.app/",
   },
