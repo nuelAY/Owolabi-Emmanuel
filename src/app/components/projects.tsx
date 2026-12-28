@@ -1,6 +1,8 @@
 import Image from "next/image";
 import React from "react";
+import { motion } from "framer-motion";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import ThreeAccentScene from "./ThreeAccentScene";
 
 const projects = [
   {
@@ -13,14 +15,23 @@ const projects = [
     live: "https://dev-metrics-tau.vercel.app/",
   },
   {
-    title: "Cardtonic Clone",
+    title: "ORBIT",
     description:
-      "A clone or demo web version of a brand called Cadtonic which I was just using as practice",
-    techStack: ["VS Code", "Swiper", "React", "Styled-components", "Framer"],
-    image: "/image/project-img4.png",
-    github: "https://github.com/nuelAY/Cardtonic-Clone",
-    live: "https://cardtonic-clone-five.vercel.app/",
+      "Orbit 3D is a responsive, interactive concept storefront for a fictional collection of sound devices. It combines product discovery, real-time 3D previews, product configuration, and a local-only demo shopping flow.",
+    techStack: ["Next Js", "Typescript", "Three.js", "Tailwind CSS", "posthog"],
+    image: "/image/Orbit.png",
+    github: "https://github.com/P-Moriarty/ORBIT",
+    live: "https://orbits3d.netlify.app/",
   },
+  // {
+  //   title: "Cardtonic Clone",
+  //   description:
+  //     "A clone or demo web version of a brand called Cadtonic which I was just using as practice",
+  //   techStack: ["VS Code", "Swiper", "React", "Styled-components", "Framer"],
+  //   image: "/image/project-img4.png",
+  //   github: "https://github.com/nuelAY/Cardtonic-Clone",
+  //   live: "https://cardtonic-clone-five.vercel.app/",
+  // },
   {
     title: "A Portfolio Template",
     description:
@@ -30,42 +41,46 @@ const projects = [
     github: "https://github.com/nuelAY/Portfilio-project",
     live: "http://portfilio-project.vercel.app/",
   },
-  {
-    title: "Owodex",
-    description:
-      "Owodex is a fully responsive web directory for money services that allows users to explore financial service providers in Nigeria. It serves as a listing platform for currency exchanges, showing verified vendors and contact options.",
-    techStack: ["VS Code", "Tailwind CSS", "Next JS", "TypeScript", "Framer Motion", "ShadCN"],
-    image: "/image/Owodex.png",
-    github: "https://github.com/nuelAY/Owodex",
-    live: "https://owodex.vercel.app/",
-  },
-  {
-    title: "Cassidy FX",
-    description:
-      "Cassidy FX is a modern, responsive currency exchange platform frontend. It showcases the branding and marketing interface of a cross-border money transfer company with a focus on usability, motion design, and user trust.",
-    techStack: ["VS Code", "React", "Next JS", "Typescrpt", "Tailwind CSS", "Framer Motion"],
-    image: "/image/Cassidy.png",
-    github: "https://github.com/nuelAY/Cassidy-fx",
-    live: "https://cassidy-fx.vercel.app/",
-  },
-  {
-    title: "A Blog App",
-    description:
-      "A full-stack blogging platform where users can create, edit, delete, and view blog posts. It features authentication, RESTful APIs, and a functional admin/user interface.",
-    techStack: ["VS Code", "React/Next Js", "Tailwind CSS", "Redux/Redux toolkit", "Express js", "Mongo DB", "JWT"],
-    image: "/image/Blog.png",
-    github: "https://github.com/nuelAY/Blog-App",
-    live: "https://blog-app-ten-rho-74.vercel.app/",
-  }
+  // {
+  //   title: "Owodex",
+  //   description:
+  //     "Owodex is a fully responsive web directory for money services that allows users to explore financial service providers in Nigeria. It serves as a listing platform for currency exchanges, showing verified vendors and contact options.",
+  //   techStack: ["VS Code", "Tailwind CSS", "Next JS", "TypeScript", "Framer Motion", "ShadCN"],
+  //   image: "/image/Owodex.png",
+  //   github: "https://github.com/nuelAY/Owodex",
+  //   live: "https://owodex.vercel.app/",
+  // },
+  // {
+  //   title: "Cassidy FX",
+  //   description:
+  //     "Cassidy FX is a modern, responsive currency exchange platform frontend. It showcases the branding and marketing interface of a cross-border money transfer company with a focus on usability, motion design, and user trust.",
+  //   techStack: ["VS Code", "React", "Next JS", "Typescrpt", "Tailwind CSS", "Framer Motion"],
+  //   image: "/image/Cassidy.png",
+  //   github: "https://github.com/nuelAY/Cassidy-fx",
+  //   live: "https://cassidy-fx.vercel.app/",
+  // },
+  // {
+  //   title: "A Blog App",
+  //   description:
+  //     "A full-stack blogging platform where users can create, edit, delete, and view blog posts. It features authentication, RESTful APIs, and a functional admin/user interface.",
+  //   techStack: ["VS Code", "React/Next Js", "Tailwind CSS", "Redux/Redux toolkit", "Express js", "Mongo DB", "JWT"],
+  //   image: "/image/Blog.png",
+  //   github: "https://github.com/nuelAY/Blog-App",
+  //   live: "https://blog-app-ten-rho-74.vercel.app/",
+  // }
 ];
 
 const ProjectCard: React.FC = () => {
   return (
-    <section className="scroll-mt-28 border-t border-[var(--line)] py-24" id="work">
+    <section className="scroll-mt-28 border-t border-[var(--line)] lg:px-20 py-24" id="work">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14">
+        <div className="relative mb-14">
           <p className="section-kicker mb-4">03 / Selected work</p>
           <h2 className="section-heading">Some things I&apos;ve built</h2>
+          <ThreeAccentScene
+            variant="projects"
+            className="absolute -right-2 -top-10 hidden h-40 w-40 opacity-80 sm:block"
+          />
         </div>
 
         {/* Project Cards */}
@@ -77,7 +92,12 @@ const ProjectCard: React.FC = () => {
             >
               {/* Project Image */}
               <div className={`md:col-span-7 ${index % 2 === 1 ? "md:col-start-6 md:row-start-1" : ""}`}>
-                <div className="surface-card overflow-hidden p-2">
+                <motion.div
+                  className="surface-card overflow-hidden p-2"
+                  whileHover={{ y: -5, rotateX: 1.5, rotateY: index % 2 === 0 ? -1.5 : 1.5 }}
+                  transition={{ type: "spring", stiffness: 240, damping: 20 }}
+                  style={{ transformPerspective: 900, transformStyle: "preserve-3d" }}
+                >
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -85,7 +105,7 @@ const ProjectCard: React.FC = () => {
                     height={400}
                     className="aspect-[3/2] w-full object-cover transition duration-500 hover:scale-[1.02]"
                   />
-                </div>
+                </motion.div>
               </div>
 
               {/* Project Details */}

@@ -16,6 +16,7 @@ const NavLink: React.FC<NavLinkProps> = ({ href, children, onClick }) => (
     initial={{ opacity: 0, y: -10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.3 }}
+    whileHover={{ y: -2 }}
     className="font-mono text-sm"
   >
     <Link href={href} className="text-[var(--muted)] hover:text-[var(--accent)] mt-2 transition-colors" onClick={onClick}>
@@ -34,6 +35,7 @@ function Navbar() {
     const useLightTheme = savedTheme ? savedTheme === "light" : prefersLight;
     setIsLight(useLightTheme);
     document.documentElement.dataset.theme = useLightTheme ? "light" : "dark";
+    window.dispatchEvent(new Event("portfolio-theme-change"));
   }, []);
 
   const toggleTheme = () => {
@@ -41,6 +43,7 @@ function Navbar() {
     setIsLight(nextIsLight);
     document.documentElement.dataset.theme = nextIsLight ? "light" : "dark";
     window.localStorage.setItem("portfolio-theme", nextIsLight ? "light" : "dark");
+    window.dispatchEvent(new Event("portfolio-theme-change"));
   };
 
   return (
@@ -70,34 +73,40 @@ function Navbar() {
             <NavLink href="#work">
               <span className="text-[var(--accent)]">03</span> Work
             </NavLink>
+            <NavLink href="#education-skills">
+              <span className="text-[var(--accent)]">04</span> Skills
+            </NavLink>
             <NavLink href="#contact">
               <span className="text-[var(--accent)]">05</span> Contact
             </NavLink>
           </div>
 
-          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`}>
+          <motion.button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
             {isLight ? <Moon size={14} /> : <Sun size={14} />}
             {isLight ? "Night" : "Day"}
-          </button>
+          </motion.button>
 
-          <a
+          <motion.a
             href="https://drive.google.com/file/d/1GnlHmrS-b6nUZpZVWldpP1Y3LPzeYFcz/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="outline-cta px-4 py-2 text-sm"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
           >
             Resume
-          </a>
+          </motion.a>
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button
+        <motion.button
           className="md:hidden text-[var(--foreground)]"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          whileTap={{ rotate: 90, scale: 0.9 }}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        </motion.button>
       </div>
 
       {/* Mobile Navigation */}
@@ -119,21 +128,26 @@ function Navbar() {
             <NavLink href="#work" onClick={() => setIsOpen(false)}>
               <span className="text-[var(--accent)]">03</span> Work
             </NavLink>
+            <NavLink href="#education-skills" onClick={() => setIsOpen(false)}>
+              <span className="text-[var(--accent)]">04</span> Skills
+            </NavLink>
             <NavLink href="#contact" onClick={() => setIsOpen(false)}>
               <span className="text-[var(--accent)]">05</span> Contact
             </NavLink>
-            <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`}>
+            <motion.button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${isLight ? "night" : "day"} theme`} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
               {isLight ? <Moon size={14} /> : <Sun size={14} />}
               {isLight ? "Night" : "Day"}
-            </button>
-            <a
+            </motion.button>
+            <motion.a
               href="https://drive.google.com/file/d/1TD93hj7TOXJCs5L-mD7Mz75YRNGSFupC/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="outline-cta px-4 py-2 text-sm"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
             >
               Resume
-            </a>
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>

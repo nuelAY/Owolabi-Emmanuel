@@ -1,7 +1,9 @@
 "use client"
 
 import { FC, useState } from "react";
+import { motion } from "framer-motion";
 import { FaFolder, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import ThreeAccentScene from "./ThreeAccentScene";
 
 const allProjects = [
   {
@@ -55,16 +57,30 @@ const NoteworthyProjects: FC = () => {
   const [visibleProjects, setVisibleProjects] = useState(3);
 
   return (
-    <section className="border-t border-[var(--line)] py-24">
+    <section className="border-t border-[var(--line)] lg:px-20 py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="section-kicker mb-4">04 / More from the archive</p>
-        <h2 className="section-heading mb-3">Other noteworthy projects</h2>
-        <p className="body-copy mb-10 max-w-xl">A few more experiments, tools, and things I&apos;ve learned by building.</p>
+        <div className="relative mb-10">
+          <p className="section-kicker mb-4">04 / More from the archive</p>
+          <h2 className="section-heading mb-3">Other noteworthy projects</h2>
+          <p className="body-copy max-w-xl">A few more experiments, tools, and things I&apos;ve learned by building.</p>
+          <ThreeAccentScene
+            variant="archive"
+            className="absolute -right-2 -top-10 hidden h-40 w-40 opacity-80 sm:block"
+          />
+        </div>
         <div className="mb-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {allProjects.slice(0, visibleProjects).map((project, index) => (
-            <article key={index} className="surface-card flex min-h-64 flex-col p-6">
+            <motion.article
+              key={index}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -6 }}
+              transition={{ type: "spring", stiffness: 260, damping: 22 }}
+              className="surface-card group flex min-h-64 flex-col p-6"
+            >
               <div className="flex items-center justify-between">
-                <FaFolder className="text-2xl text-[var(--accent)]" />
+                <FaFolder className="text-2xl text-[var(--accent)] transition-transform duration-300 group-hover:rotate-[-12deg] group-hover:scale-110" />
                 {project.externalLink && (
                   <a href={project.externalLink} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="accent-link">
                     <FaExternalLinkAlt />
@@ -83,7 +99,7 @@ const NoteworthyProjects: FC = () => {
                   <FaGithub />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
         <button

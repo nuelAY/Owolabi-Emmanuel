@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import ThreeAccentScene from "./ThreeAccentScene";
 
 interface JobDetail {
   company: string;
@@ -42,19 +44,19 @@ const jobDetails: JobDetail[] = [
       "REST APIs",
     ],
   },
-  {
-    company: "Cardic",
-    url: "https://www.cardicapp.com/",
-    position: "React Native Developer",
-    period: "December 2025 - May 2026",
-    responsibilities: [
-      "Engineered a modular 6-level KYC verification system integrating BVN and NIN verification, secure document uploads(Government IDs, Utility Bills), and persistent state logic to manage sequential compliance workflows.",
-      "Built a digital asset trading interface for Gift Cards and Crypto with real-time pricing using a Live Rate Calculator and efficient data synchronization via RTK Query.",
-      "Implemented real-time trade updates and in-app chat using Socket.io and Firebase Cloud Messaging, improving transaction transparency and user interaction. ",
-      "Strengthened platform security by integrating biometric authentication (Fingerprint/FaceID) and secure local storage with MMKV and Encrypted Storage for sensitive data protection.",
-      "Developed a high-performance mobile UI with React Native, responsive design systems, push notifications, referral features, and optimized navigation using React Navigation and Reanimated."
-    ],
-  },
+  // {
+  //   company: "Cardic",
+  //   url: "https://www.cardicapp.com/",
+  //   position: "React Native Developer",
+  //   period: "December 2025 - May 2026",
+  //   responsibilities: [
+  //     "Engineered a modular 6-level KYC verification system integrating BVN and NIN verification, secure document uploads(Government IDs, Utility Bills), and persistent state logic to manage sequential compliance workflows.",
+  //     "Built a digital asset trading interface for Gift Cards and Crypto with real-time pricing using a Live Rate Calculator and efficient data synchronization via RTK Query.",
+  //     "Implemented real-time trade updates and in-app chat using Socket.io and Firebase Cloud Messaging, improving transaction transparency and user interaction. ",
+  //     "Strengthened platform security by integrating biometric authentication (Fingerprint/FaceID) and secure local storage with MMKV and Encrypted Storage for sensitive data protection.",
+  //     "Developed a high-performance mobile UI with React Native, responsive design systems, push notifications, referral features, and optimized navigation using React Navigation and Reanimated."
+  //   ],
+  // },
   {
     company: "Product Studio",
     url: "https://www.theproductstudiohq.com/",
@@ -107,11 +109,15 @@ const JobExperience: React.FC = () => {
   const [selectedJob, setSelectedJob] = useState<JobDetail>(jobDetails[0]);
 
   return (
-    <section className="w-full scroll-mt-28 border-t border-[var(--line)] py-24" id="experience">
+    <section className="w-full scroll-mt-28 border-t border-[var(--line)] lg:px-20 py-24" id="experience">
       {/* Section Title */}
-      <div className="mb-10">
+      <div className="relative mb-10">
         <p className="section-kicker mb-4">02 / Experience</p>
         <h2 className="section-heading">Where I&apos;ve worked</h2>
+        <ThreeAccentScene
+          variant="experience"
+          className="absolute -right-4 -top-10 hidden h-36 w-36 opacity-80 sm:block lg:right-0"
+        />
       </div>
 
       {/* Experience Content */}
@@ -133,7 +139,15 @@ const JobExperience: React.FC = () => {
         </div>
 
         {/* Job Details Section */}
-        <div className="surface-card md:w-3/4 p-6 sm:p-8">
+        <div className="surface-card md:w-3/4 overflow-hidden p-6 sm:p-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={selectedJob.company}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
           <h2 className="text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
             {selectedJob.position}{" "}
             <span className="text-[var(--accent)]">
@@ -169,6 +183,8 @@ const JobExperience: React.FC = () => {
               </li>
             ))}
           </ul>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
