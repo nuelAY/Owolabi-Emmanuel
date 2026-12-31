@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## SEO deployment configuration
+
+The production origin defaults to `https://owolabi-emmanuel.vercel.app`. If the domain changes, set `NEXT_PUBLIC_SITE_URL` to the new production origin in the deployment environment. This configures the canonical URL, absolute Open Graph and Twitter image URLs, and the portfolio URL in structured data.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

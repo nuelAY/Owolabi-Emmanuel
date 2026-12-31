@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
 import ThreeAccentScene from "./ThreeAccentScene";
@@ -15,7 +17,7 @@ const Footer: React.FC = () => {
       >
         <ThreeAccentScene
           variant="archive"
-          className="absolute right-0 top-10 hidden h-32 w-32 opacity-60 sm:block"
+          className="absolute right-0 top-10 h-20 w-20 opacity-50 sm:h-32 sm:w-32 sm:opacity-60"
         />
         <p className="section-kicker mb-4">05 / What&apos;s next?</p>
         <h2 className="section-heading mt-2">Let&apos;s make something matter.</h2>

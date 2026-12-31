@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import ThreeAccentScene from "./ThreeAccentScene";
@@ -22,17 +24,24 @@ const AboutSection: React.FC = () => {
         <h2 className="section-heading mb-8">Curious by nature.<br />Engineer by craft.</h2>
 
         <p className="body-copy mt-4">
-         I enjoy creating things that live on the internet. My interest in web development started back in
-          2018 when I decided to try creating a basic landing page — turns out creating tables and buttons taught me a lot about
-          HTML & CSS!
+          I&apos;m Owolabi Emmanuel, a Software Engineer focused on building scalable, accessible and
+          user-centred web and mobile applications.
         </p>
         <p className="body-copy mt-4">
-          Fast-forward to today, and I&apos;ve had the privilege of working at{" "}
-          <a className="accent-link" href="https://instantfiber.com.ng/">INSTANTFIBER</a>, <a className="accent-link" href="https://www.theproductstudiohq.com/">PRODUCT STUDIO</a>,{" "}
-          <a className="accent-link" href="https://www.olmec-entertainment.com/">OLMEC</a>,and {" "}
-          <a className="accent-link" href="https://www.skil-loop.com/">SKILLOOP</a>. {" "}
-          {/* <a className="accent-link" href="https://www.cardicapp.com/">CARDIC</a>. */}
-          My main focus is building accessible, inclusive products and digital experiences for users while honing other skills I would need to get better as a developer.
+          My experience spans frontend engineering, mobile application development and API
+          integration. I work primarily with React, Next.js, React Native and TypeScript, with
+          practical experience building product features, managing application state, integrating
+          authentication systems and developing data-driven interfaces.
+        </p>
+        <p className="body-copy mt-4">
+          I&apos;ve contributed to products across fintech, digital marketplaces and SaaS environments,
+          collaborating with teams to translate product requirements into functional, maintainable
+          software.
+        </p>
+        <p className="body-copy mt-4">
+          I&apos;m continuously expanding my expertise in backend engineering, system design and
+          AI-powered application development, with a particular interest in building products that
+          solve real-world problems.
         </p>
 
       </motion.div>
@@ -51,7 +60,14 @@ const AboutSection: React.FC = () => {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.3 }}
         >
-          <Image src="/image/header-img.gif" alt="Manuel's Profile" width={320} height={300} className="h-full w-full object-cover grayscale-[20%]" />
+          <Image
+            src="/image/header-img.gif"
+            alt="Portrait of Owolabi Emmanuel"
+            width={320}
+            height={300}
+            sizes="(min-width: 768px) 416px, 256px"
+            className="h-full w-full object-cover grayscale-[20%]"
+          />
         </motion.div>
         <ThreeAccentScene
           variant="archive"

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,6 +28,7 @@ const NavLink: React.FC<NavLinkProps> = ({ href, children, onClick }) => (
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLight, setIsLight] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("portfolio-theme");
@@ -38,6 +39,20 @@ function Navbar() {
     window.dispatchEvent(new Event("portfolio-theme-change"));
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
+
   const toggleTheme = () => {
     const nextIsLight = !isLight;
     setIsLight(nextIsLight);
@@ -47,7 +62,7 @@ function Navbar() {
   };
 
   return (
-    <nav className="site-header fixed top-0 w-full z-50 font-mono">
+    <nav aria-label="Primary navigation" className="site-header fixed top-0 w-full z-50 font-mono">
       <div
         className="container mx-auto max-w-7xl px-6 md:px-10 py-3 flex justify-between items-center"
         style={{
@@ -56,7 +71,7 @@ function Navbar() {
       >
         {/* Logo */}
         <div className="flex-shrink-0 scale-75 origin-left">
-          <Link href="/">
+          <Link href="/" aria-label="Owolabi Emmanuel home">
             <RotatingLogo />
           </Link>
         </div>
@@ -87,7 +102,7 @@ function Navbar() {
           </motion.button>
 
           <motion.a
-            href="https://drive.google.com/file/d/1GnlHmrS-b6nUZpZVWldpP1Y3LPzeYFcz/view?usp=sharing"
+            href="#work"
             target="_blank"
             rel="noopener noreferrer"
             className="outline-cta px-4 py-2 text-sm"
@@ -100,9 +115,13 @@ function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <motion.button
+          ref={menuButtonRef}
+          type="button"
           className="md:hidden text-[var(--foreground)]"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
           whileTap={{ rotate: 90, scale: 0.9 }}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -113,6 +132,7 @@ function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ y: "-100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
@@ -139,7 +159,7 @@ function Navbar() {
               {isLight ? "Night" : "Day"}
             </motion.button>
             <motion.a
-              href="https://drive.google.com/file/d/1TD93hj7TOXJCs5L-mD7Mz75YRNGSFupC/view?usp=drive_link"
+              href="#work"
               target="_blank"
               rel="noopener noreferrer"
               className="outline-cta px-4 py-2 text-sm"

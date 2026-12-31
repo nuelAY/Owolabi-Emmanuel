@@ -1,45 +1,75 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 import ThreeAccentScene from "./ThreeAccentScene";
 
+const fullText = "Owolabi Emmanuel.";
+
 const HeroSection: React.FC = () => {
-  const fullText = "Owolabi Emmanuel.";
   const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    let index = 0;
+    let isDeleting = false;
+    let stopped = false;
+    let timeout: number;
 
-    if (!isDeleting && index < fullText.length) {
-      timeout = setTimeout(() => {
-        setDisplayText(fullText.substring(0, index + 1));
-        setIndex(index + 1);
-      }, 150);
-    } else if (!isDeleting && index === fullText.length) {
-      timeout = setTimeout(() => {
-        setIsDeleting(true);
-      }, 3000);
-    } else if (isDeleting && index > 0) {
-      timeout = setTimeout(() => {
-        setDisplayText(fullText.substring(0, index - 1));
-        setIndex(index - 1);
-      }, 50);
-    } else if (isDeleting && index === 0) {
-      // Finished deleting, start typing again
-      setIsDeleting(false);
+    const showFullName = () => {
+      stopped = true;
+      window.clearTimeout(timeout);
+      setDisplayText(fullText);
+    };
+
+    const typeNext = () => {
+      if (stopped) return;
+
+      if (!isDeleting && index < fullText.length) {
+        index += 1;
+        setDisplayText(fullText.slice(0, index));
+        timeout = window.setTimeout(typeNext, 150);
+      } else if (!isDeleting) {
+        isDeleting = true;
+        timeout = window.setTimeout(typeNext, 3000);
+      } else if (index > 0) {
+        index -= 1;
+        setDisplayText(fullText.slice(0, index));
+        timeout = window.setTimeout(typeNext, 50);
+      } else {
+        isDeleting = false;
+        timeout = window.setTimeout(typeNext, 150);
+      }
+    };
+
+    if (motionPreference.matches) {
+      showFullName();
+    } else {
+      timeout = window.setTimeout(typeNext, 150);
     }
 
-    return () => clearTimeout(timeout);
-  }, [index, isDeleting, fullText]);
+    const handleMotionPreferenceChange = () => {
+      if (motionPreference.matches) showFullName();
+    };
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
+
+    return () => {
+      stopped = true;
+      window.clearTimeout(timeout);
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange,
+      );
+    };
+  }, []);
 
   return (
     <section className="relative flex min-h-[92vh] flex-col justify-center px-2 pb-20 pt-32 text-left md:min-h-screen md:px-12 lg:px-20">
       <ThreeAccentScene
         variant="hero"
-        className="absolute right-0 top-1/2 z-0 hidden h-72 w-72 -translate-y-1/2 opacity-35 md:block lg:h-96 lg:w-96"
+        className="absolute right-0 top-[42%] z-0 h-40 w-40 -translate-y-1/2 opacity-40 sm:h-56 sm:w-56 sm:opacity-35 md:h-72 md:w-72 lg:h-96 lg:w-96"
       />
       <div className="relative z-10 mb-8 flex items-center gap-3">
         <span className="h-px w-10 bg-[var(--accent)]" />
@@ -47,9 +77,10 @@ const HeroSection: React.FC = () => {
       </div>
 
       <p className="relative z-10 mb-2 text-lg text-[var(--muted)] sm:text-2xl">Hello, I&apos;m</p>
-      <h1 className="relative z-10 max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.07em] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
-        <span className="text-[var(--foreground)]">{displayText}</span>
-        <span className="ml-1 text-[var(--accent)] animate-pulse">|</span>
+      <h1 className="relative z-10 max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.07em] text-[var(--foreground)] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+        <span className="sr-only">{fullText}</span>
+        <span aria-hidden="true">{displayText}</span>
+        <span className="ml-1 text-[var(--accent)] animate-pulse" aria-hidden="true">|</span>
       </h1>
       <motion.h2
         initial={{ opacity: 0, y: 12 }}
@@ -57,7 +88,7 @@ const HeroSection: React.FC = () => {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="relative z-10 mt-7 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.055em] text-[var(--muted)] sm:text-4xl md:text-5xl"
       >
-        I build thoughtful digital products for web and mobile.
+        I build scalable digital products, from intuitive interfaces to complex application experiences.
       </motion.h2>
 
       <motion.p
@@ -66,8 +97,7 @@ const HeroSection: React.FC = () => {
         transition={{ duration: 0.6, delay: 0.35 }}
         className="body-copy relative z-10 mt-7 max-w-xl text-base sm:text-lg"
       >
-        I&apos;m a software engineer focused on building accessible,
-        human-centered experiences that make complex things feel simple.
+        I&apos;m a Software Engineer specialising in React, Next.js, React Native and TypeScript. I build responsive web and mobile applications, integrate APIs, and turn complex product requirements into reliable, user-focused software.
       </motion.p>
 
       <div className="relative z-10 mt-9 flex flex-wrap items-center gap-5">

@@ -65,7 +65,7 @@ const NoteworthyProjects: FC = () => {
           <p className="body-copy max-w-xl">A few more experiments, tools, and things I&apos;ve learned by building.</p>
           <ThreeAccentScene
             variant="archive"
-            className="absolute -right-2 -top-10 hidden h-40 w-40 opacity-80 sm:block"
+            className="absolute -right-1 -top-4 h-20 w-20 opacity-50 sm:-right-2 sm:-top-10 sm:h-40 sm:w-40 sm:opacity-80"
           />
         </div>
         <div className="mb-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

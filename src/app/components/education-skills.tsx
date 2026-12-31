@@ -64,7 +64,14 @@ export default function EducationSkills() {
                 className="group grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-transparent px-3 py-4 transition-colors hover:border-[var(--line)] hover:bg-[var(--surface)]"
               >
                 <div className="grid h-12 w-12 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] text-xs font-bold text-[var(--foreground)]">
-                  <Image src={item.image} alt={item.name} width={48} height={48} />
+                  <Image
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    sizes="48px"
+                  />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-base font-medium text-[var(--foreground)] sm:text-lg">
@@ -91,7 +98,7 @@ export default function EducationSkills() {
           <div className="relative flex flex-wrap gap-2">
             <ThreeAccentScene
               variant="projects"
-              className="absolute -right-1 -top-36 hidden h-28 w-28 opacity-60 sm:block"
+              className="absolute -right-1 -top-20 h-20 w-20 opacity-50 sm:-top-36 sm:h-28 sm:w-28 sm:opacity-60"
             />
             {skills.map((skill, index) => (
               <motion.span

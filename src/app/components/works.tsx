@@ -17,18 +17,15 @@ interface JobDetail {
 const jobDetails: JobDetail[] = [
   {
     company: "SkilLoop",
+    url: "https://www.skil-loop.com/",
     location: "Lagos State",
-    position: "Frontend Developer",
+    position: "Frontend Engineer",
     period: "June 2026 - Present",
     responsibilities: [
-      "Built and contributed to the frontend of SkilLoop, a peer-to-peer skill exchange platform.",
-      "Developed skill discovery and matching, profile onboarding, session requests, scheduling, and session management.",
-      "Integrated the Zoom Meetings Web SDK for in-browser live sessions, including role-aware host and requester flows and ZAK authentication.",
-      "Built an admin dashboard to manage users, sessions, requests, feedback, projects, and technical skills.",
-      "Created responsive, mobile-first interfaces with desktop and mobile navigation.",
-      "Organized application state into modular Zustand stores, with persistence for authentication and application state.",
-      "Integrated REST APIs and Supabase Auth, including email/password and Google OAuth authentication.",
-      "Built analytics dashboards and data visualizations with Recharts, maintaining a strict TypeScript codebase across 40+ pages and 13+ state stores.",
+      "Developed core peer-to-peer skill-exchange flows for skill discovery and matching, onboarding, session requests, scheduling, and session management.",
+      "Integrated REST APIs and Supabase Auth for email/password and Google OAuth sign-in; organized persistent application and authentication state with modular Zustand stores.",
+      "Implemented in-browser live sessions with the Zoom Meetings Web SDK, including role-aware host/requester flows and ZAK authentication.",
+      "Built administration and analytics interfaces for managing users, sessions, requests, feedback, projects, and skills, using Recharts for data visualizations.",
     ],
     technologies: [
       "Next.js",
@@ -37,49 +34,66 @@ const jobDetails: JobDetail[] = [
       "Tailwind CSS",
       "Zustand",
       "Supabase",
+      "REST APIs",
       "Zoom Web SDK",
       "Jitsi",
       "Framer Motion",
       "Recharts",
-      "REST APIs",
     ],
   },
+  {
+    company: "CardicApp",
+    url: "https://www.cardicapp.com/",
+    position: "React Native Developer",
+    period: "December 2025 - May 2026",
+    responsibilities: [
+      "Built a staged KYC flow covering BVN/NIN verification and secure identity-document uploads.",
+      "Developed gift-card and crypto trading screens with a live-rate calculator and RTK Query data synchronization.",
+      "Added real-time trade updates and in-app chat using Socket.io and Firebase Cloud Messaging.",
+      "Implemented biometric sign-in, protected local storage, push notifications, and referral flows in the mobile app.",
+    ],
+    technologies: [
+      "React Native",
+      "RTK Query",
+      "Socket.io",
+      "Firebase Cloud Messaging",
+      "MMKV",
+      "Encrypted Storage",
+      "React Navigation",
+      "Reanimated",
+    ],
+  },
+  {
+    company: "ProductStudioHQ",
+    url: "https://www.theproductstudiohq.com/",
+    position: "Frontend Engineer",
+    period: "September 2025 - December 2025",
+    responsibilities: [
+      "Contributed frontend features and UI improvements to Bvndle, a loyalty-as-a-service product.",
+      "Managed application state and API data caching with Redux Toolkit and RTK Query.",
+      "Worked with design, backend, and product teammates to turn product requirements into maintainable web features; clarified RTK Query usage and API debugging.",
+    ],
+    technologies: ["React", "Redux", "Redux Toolkit", "RTK Query"],
+  },
   // {
-  //   company: "Cardic",
-  //   url: "https://www.cardicapp.com/",
-  //   position: "React Native Developer",
-  //   period: "December 2025 - May 2026",
+  //   company: "The Intern Place",
+  //   position: "Volunteer Frontend Developer",
+  //   period: "June 2024 - December 2024",
   //   responsibilities: [
-  //     "Engineered a modular 6-level KYC verification system integrating BVN and NIN verification, secure document uploads(Government IDs, Utility Bills), and persistent state logic to manage sequential compliance workflows.",
-  //     "Built a digital asset trading interface for Gift Cards and Crypto with real-time pricing using a Live Rate Calculator and efficient data synchronization via RTK Query.",
-  //     "Implemented real-time trade updates and in-app chat using Socket.io and Firebase Cloud Messaging, improving transaction transparency and user interaction. ",
-  //     "Strengthened platform security by integrating biometric authentication (Fingerprint/FaceID) and secure local storage with MMKV and Encrypted Storage for sensitive data protection.",
-  //     "Developed a high-performance mobile UI with React Native, responsive design systems, push notifications, referral features, and optimized navigation using React Navigation and Reanimated."
+  //     "Built responsive web application interfaces and collaborated with UX designers on user-focused implementation.",
+  //     "Participated in code reviews to improve code quality and consistency.",
   //   ],
   // },
   {
-    company: "Product Studio",
-    url: "https://www.theproductstudiohq.com/",
-    position: "Frontend Developer",
-    period: "September 2025 - December 2025",
-    responsibilities: [
-      "Worked on the development of Bvndle LAAS(Loyalty as a service) by enabling performance enhancements and seamless UI/UX.",
-      "Worked closely with UI/UX designers, backend developers, and product managers to align web features with user requirements and business goals.",
-      "Leveraged Redux, ReduxTooklkit for efficient application state management, and also caching necessary datas when needed ,ensuring smooth and responsive user experiences.",
-      "Improved developer clarity around RTK Query usage and API debugging",
-    ],
-  },
-  {
-    company: "Instant Fiber",
+    company: "Instant Fiber Limited",
     url: "https://instantfiber.com.ng/",
-    position: "Software Engineer Intern",
+    position: "Software Developer Intern",
     period: "April 2024 - June 2025",
     responsibilities: [
-      "Deliver high-quality, robust production code for a diverse array of projects.",
-      "Work alongside the lead engineer to lead research and development.",
-      "Collaborate with designers, project managers, and engineers to create production-ready solutions.",
-      " Worked on the mobile application with React Native and Python with frameworks like Gluestack, and also using Redux for API calls.",
+      "Contributed production code and R&D alongside the lead engineer, collaborating with design, product, and engineering teammates.",
+      "Worked on the mobile application using React Native and Gluestack, with Redux for API-driven state.",
     ],
+    technologies: ["React Native", "Gluestack", "Redux", "Python"],
   },
   {
     company: "Olmec Entertainment",
@@ -93,16 +107,6 @@ const jobDetails: JobDetail[] = [
       "Debugging issues caused by caching, layouts, and theme defaults.",
     ],
   },
-  // {
-  //   company: "The Intern Place",
-  //   position: "Frontend Developer Volunteer",
-  //   period: "June 2024 - December 2024",
-  //   responsibilities: [
-  //     "Built responsive web applications using modern JavaScript frameworks.",
-  //     "Conducted code reviews and improved overall code quality.",
-  //     "Collaborated with UX designers to create user-friendly interfaces.",
-  //   ],
-  // },
 ];
 
 const JobExperience: React.FC = () => {
@@ -116,20 +120,26 @@ const JobExperience: React.FC = () => {
         <h2 className="section-heading">Where I&apos;ve worked</h2>
         <ThreeAccentScene
           variant="experience"
-          className="absolute -right-4 -top-10 hidden h-36 w-36 opacity-80 sm:block lg:right-0"
+          className="absolute -right-2 -top-5 h-20 w-20 opacity-50 sm:-right-4 sm:-top-10 sm:h-36 sm:w-36 sm:opacity-80 lg:right-0"
         />
       </div>
 
       {/* Experience Content */}
-      <div className="flex w-full flex-col gap-8 text-[var(--muted)] md:flex-row">
+      <div className="flex w-full flex-col gap-6 text-[var(--muted)] md:flex-row md:gap-8">
         {/* Sidebar - Company List */}
-        <div className="flex gap-2 overflow-x-auto border-b border-[var(--line)] pb-2 md:w-1/4 md:flex-col md:overflow-visible md:border-b-0 md:border-l md:pb-0">
+        <div
+          role="group"
+          className="flex gap-2 overflow-x-auto pb-2 md:w-1/4 md:flex-col md:overflow-visible md:border-l md:border-[var(--line)] md:pb-0"
+          aria-label="Experience positions"
+        >
           {jobDetails.map((job) => (
             <button
               key={job.company}
-              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-left font-mono text-xs transition-all duration-300 md:w-full md:border-b-0 md:border-l-2 md:text-sm ${selectedJob.company === job.company
+              type="button"
+              aria-pressed={selectedJob.company === job.company}
+              className={`shrink-0 whitespace-nowrap rounded-lg border px-4 py-3 text-left text-sm transition-all duration-200 md:w-full md:rounded-l-none md:rounded-r-lg md:border-l-2 md:border-y-0 md:border-r-0 ${selectedJob.company === job.company
                   ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] md:-ml-px"
-                  : "border-transparent text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+                  : "border-[var(--line)] text-[var(--muted)] hover:border-[var(--accent)] hover:bg-[var(--surface)] hover:text-[var(--foreground)] md:border-transparent"
                 }`}
               onClick={() => setSelectedJob(job)}
             >
@@ -139,7 +149,7 @@ const JobExperience: React.FC = () => {
         </div>
 
         {/* Job Details Section */}
-        <div className="surface-card md:w-3/4 overflow-hidden p-6 sm:p-8">
+        <div className="surface-card min-w-0 flex-1 overflow-hidden rounded-2xl p-5 sm:p-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={selectedJob.company}
@@ -148,34 +158,44 @@ const JobExperience: React.FC = () => {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
             >
-          <h2 className="text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
-            {selectedJob.position}{" "}
-            <span className="text-[var(--accent)]">
-              @{" "}
-              {selectedJob.url ? (
-                <a
-                  href={selectedJob.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="accent-link hover:underline"
-                >
-                  {selectedJob.company}
-                </a>
-              ) : (
-                selectedJob.company
+          <div className="flex flex-col gap-3 border-b border-[var(--line)] pb-5 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="section-kicker mb-2">{selectedJob.position}</p>
+              <h3 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl">
+                {selectedJob.url ? (
+                  <a
+                    href={selectedJob.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="accent-link hover:underline"
+                  >
+                    {selectedJob.company}
+                  </a>
+                ) : (
+                  selectedJob.company
+                )}
+              </h3>
+              {selectedJob.location && (
+                <p className="mt-2 text-sm text-[var(--muted)]">{selectedJob.location}</p>
               )}
-            </span>
-          </h2>
-          <p className="section-kicker mb-2 mt-3">{selectedJob.period}</p>
-          {selectedJob.location && (
-            <p className="mb-5 text-sm text-[var(--muted)]">{selectedJob.location}</p>
-          )}
-          {selectedJob.technologies && (
-            <p className="mb-6 border-y border-[var(--line)] py-4 text-xs leading-relaxed text-[var(--muted)]">
-              Tech stack: {selectedJob.technologies.join(" · ")}
+            </div>
+            <p className="w-fit shrink-0 rounded-full border border-[var(--line)] px-3 py-2 font-mono text-xs text-[var(--muted)]">
+              {selectedJob.period}
             </p>
+          </div>
+          {selectedJob.technologies && (
+            <div className="flex flex-wrap gap-2 py-5" aria-label="Technologies used">
+              {selectedJob.technologies.map((technology) => (
+                <span
+                  key={technology}
+                  className="rounded-full bg-[var(--surface-raised)] px-3 py-1.5 font-mono text-[11px] text-[var(--muted)]"
+                >
+                  {technology}
+                </span>
+              ))}
+            </div>
           )}
-          <ul className="space-y-4 text-sm leading-relaxed sm:text-base">
+          <ul className="space-y-4 pt-5 text-sm leading-relaxed sm:text-base">
             {selectedJob.responsibilities.map((responsibility, index) => (
               <li key={index} className="flex items-start gap-3">
                 <span className="mt-1 text-[var(--accent)]">↗</span>

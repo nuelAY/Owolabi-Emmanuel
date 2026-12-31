@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <linearGradient id="background" x1="48" y1="40" x2="1134" y2="682" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07131C"/>
+      <stop offset=".54" stop-color="#0B2029"/>
+      <stop offset="1" stop-color="#102B2B"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="474" y1="68" x2="1118" y2="638" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35D6B0" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#35D6B0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="793" y1="171" x2="1071" y2="484" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A3540"/>
+      <stop offset="1" stop-color="#10252E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="801" y1="195" x2="1021" y2="443" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#72F0C7"/>
+      <stop offset="1" stop-color="#38CFA9"/>
+    </linearGradient>
+    <filter id="shadow" x="728" y="87" width="408" height="600" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#B4FFE8" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="700" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="700" rx="28" fill="url(#grid)"/>
+  <circle cx="901" cy="337" r="321" fill="url(#glow)"/>
+  <circle cx="1006" cy="332" r="246" stroke="#8BF4D4" stroke-opacity=".1"/>
+  <circle cx="1006" cy="332" r="293" stroke="#8BF4D4" stroke-opacity=".06"/>
+
+  <g>
+    <rect x="76" y="66" width="38" height="38" rx="12" fill="#6CEBC4"/>
+    <path d="M85 84h20M95 74v20" stroke="#08211F" stroke-width="3" stroke-linecap="round"/>
+    <text x="128" y="93" fill="#F4FFF9" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1">MONTRA</text>
+    <text x="78" y="231" fill="#73E8C2" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">CROSS-BORDER FINANCE</text>
+    <text x="76" y="304" fill="#F5FBF8" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Money in</text>
+    <text x="76" y="373" fill="#F5FBF8" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">motion.</text>
+    <text x="80" y="425" fill="#B5C9C5" font-family="Arial, sans-serif" font-size="19">Wallets, transfers and everyday payments,</text>
+    <text x="80" y="454" fill="#B5C9C5" font-family="Arial, sans-serif" font-size="19">together in one secure mobile experience.</text>
+
+    <g transform="translate(80 510)">
+      <rect width="144" height="38" rx="19" fill="#13352F"/>
+      <circle cx="20" cy="19" r="5" fill="#73E8C2"/>
+      <text x="35" y="24" fill="#D4F9EC" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing=".6">MULTI-CURRENCY</text>
+      <rect x="156" width="115" height="38" rx="19" fill="#13352F"/>
+      <circle cx="176" cy="19" r="5" fill="#73E8C2"/>
+      <text x="191" y="24" fill="#D4F9EC" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing=".6">BIOMETRICS</text>
+    </g>
+    <text x="80" y="625" fill="#7F9C96" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2">MOBILE APP CONCEPT</text>
+  </g>
+
+  <g filter="url(#shadow)" opacity=".48">
+    <rect x="785" y="126" width="310" height="500" rx="40" fill="#000"/>
+  </g>
+  <g>
+    <rect x="779" y="104" width="310" height="500" rx="40" fill="#081318" stroke="#8CF1D3" stroke-opacity=".58" stroke-width="2"/>
+    <rect x="792" y="119" width="284" height="470" rx="30" fill="#F5F8F6"/>
+    <rect x="884" y="127" width="98" height="18" rx="9" fill="#081318"/>
+
+    <text x="815" y="181" fill="#16342E" font-family="Arial, sans-serif" font-size="16" font-weight="700">Good morning</text>
+    <text x="815" y="202" fill="#6A8079" font-family="Arial, sans-serif" font-size="12">Your money, at a glance</text>
+    <circle cx="1041" cy="180" r="16" fill="#E0F3EC"/>
+    <path d="M1037 180h8M1041 176v8" stroke="#27856C" stroke-width="1.7" stroke-linecap="round"/>
+
+    <rect x="809" y="222" width="250" height="131" rx="20" fill="url(#card)"/>
+    <text x="829" y="252" fill="#B3CBC3" font-family="Arial, sans-serif" font-size="12">TOTAL BALANCE</text>
+    <text x="829" y="289" fill="#F7FFFB" font-family="Arial, sans-serif" font-size="27" font-weight="700">••••••••</text>
+    <text x="829" y="324" fill="#B3CBC3" font-family="Arial, sans-serif" font-size="12">USD</text>
+    <rect x="966" y="304" width="72" height="27" rx="13.5" fill="#25453F"/>
+    <text x="981" y="322" fill="#8CF1D3" font-family="Arial, sans-serif" font-size="11" font-weight="600">+ WALLET</text>
+
+    <g>
+      <circle cx="839" cy="395" r="22" fill="#DFF5ED"/>
+      <path d="M831 395h16M841 389l6 6-6 6" stroke="#23876B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="906" cy="395" r="22" fill="#E8E9FA"/>
+      <path d="M899 391h14M910 387l4 4-4 4M913 399h-14M902 395l-4 4 4 4" stroke="#6565A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="973" cy="395" r="22" fill="#FFF0DC"/>
+      <path d="M965 389h16v13h-16zM969 386v6M977 386v6M968 396h3M975 396h3" stroke="#C17B2D" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="1040" cy="395" r="22" fill="#E6ECF8"/>
+      <path d="M1032 401c2-4 5-6 8-6s6 2 8 6M1040 392a4 4 0 1 0 0-8 4 4 0 0 0 0 8" stroke="#5473A4" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="819" y="435" fill="#4A615B" font-family="Arial, sans-serif" font-size="9">Send</text>
+      <text x="890" y="435" fill="#4A615B" font-family="Arial, sans-serif" font-size="9">Swap</text>
+      <text x="956" y="435" fill="#4A615B" font-family="Arial, sans-serif" font-size="9">Bills</text>
+      <text x="1022" y="435" fill="#4A615B" font-family="Arial, sans-serif" font-size="9">Save</text>
+    </g>
+
+    <text x="815" y="475" fill="#193C33" font-family="Arial, sans-serif" font-size="13" font-weight="700">Recent activity</text>
+    <rect x="809" y="490" width="250" height="55" rx="14" fill="#FFFFFF"/>
+    <circle cx="835" cy="517" r="15" fill="#E2F7EE"/>
+    <path d="M829 517h12M837 512l5 5-5 5" stroke="#2E9B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="861" y="514" fill="#1B3C33" font-family="Arial, sans-serif" font-size="11" font-weight="700">Secure transfer</text>
+    <text x="861" y="531" fill="#81918B" font-family="Arial, sans-serif" font-size="9">Protected with biometrics</text>
+    <rect x="996" y="505" width="49" height="23" rx="11.5" fill="#E4F6EE"/>
+    <text x="1008" y="520" fill="#23876B" font-family="Arial, sans-serif" font-size="9" font-weight="700">READY</text>
+
+    <rect x="870" y="564" width="128" height="4" rx="2" fill="#1A332D" opacity=".65"/>
+  </g>
+</svg>
